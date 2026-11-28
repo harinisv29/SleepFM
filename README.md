@@ -10,6 +10,7 @@ For a fresh clone, follow the Windows setup below to install the dependencies, d
 .\launch.cmd
 ```
 
+
 Open http://127.0.0.1:8765. Upload a compatible full PSG or select the UCD demonstration sample. Select **Analyze recording** to get the study-level prediction, duration, and detected channels. The demo, `ucddb002.rec`, was included in the final training set. Its web score demonstrates the app workflow.
 
 The public repository contains the implementation, documentation, and synthetic UI screenshots. The setup and evaluation commands generate local data, cached embeddings, checkpoints, fitted models, and participant-level evaluation files.
