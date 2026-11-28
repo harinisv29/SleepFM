@@ -1,0 +1,58 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SleepFM Research Pilot</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css?v=workspace-2">
+  <script src="/static/app.js?v=workspace-2" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap brand"><span class="brand-mark" aria-hidden="true"></span>SleepFM Research Pilot</div>
+  </header>
+  <main class="wrap hero">
+    <section class="upload" aria-labelledby="input-title">
+      <h1 id="input-title">Analyze an overnight sleep study</h1>
+      <p class="instruction">Upload a full polysomnogram to get a research prediction of sleep apnea severity.</p>
+      <form id="study">
+        <div id="dropzone" class="dropzone">
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <div class="drop-copy">
+            <p class="drop-title">Drop a recording here</p>
+            <p id="file-types">EDF or REC file</p>
+          </div>
+          <input id="file" type="file" accept=".edf,.rec" hidden disabled>
+          <button type="button" id="browse" class="outline" aria-describedby="file-types" disabled>Browse files</button>
+        </div>
+        <p class="selection" id="selection" hidden><strong id="source"></strong></p>
+        <div class="actions">
+          <button type="submit" id="analyze" class="primary" disabled>Analyze recording</button>
+          <button type="button" id="demo" class="secondary" hidden disabled>Use UCD sample</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="analysis" class="analysis" aria-label="Recording analysis" data-view="image">
+      <figure class="room">
+        <img src="/static/sleep-study-room.jpg" alt="A softly lit sleep-study room with a bed and bedside monitoring equipment" fetchpriority="high">
+      </figure>
+      <div id="waveform" class="waveform" hidden aria-hidden="true"><span></span></div>
+      <p id="status" role="status" aria-live="polite" aria-atomic="true">Checking local model…</p>
+      <button type="button" id="retry-config" class="outline" hidden>Retry connection</button>
+      <div id="result" class="prediction" hidden>
+        <h2>Research prediction</h2>
+        <p id="group"></p>
+        <dl class="result-facts">
+          <div><dt>Model score for AHI ≥ 15</dt><dd id="score"></dd></div>
+          <div><dt>Recording duration</dt><dd id="duration"></dd></div>
+          <div class="model-fact"><dt>Prediction model</dt><dd id="result-model"></dd></div>
+        </dl>
+        <p id="training" class="muted" hidden></p>
+        <details id="channels-detail"><summary id="channel-count"></summary><ul id="channels"></ul></details>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
